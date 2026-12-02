@@ -93,6 +93,35 @@ app.get('/tarefas/:id', (req, res) =>{
     res.send(tarefaBuscada)
 })
 
+app.delete('/tarefas/:id', (req, res) => {
+
+    tarefaBuscadaId = Number(req.params.id)
+
+    const tarefaBuscada = tarefas.find(tarefa => tarefa.idTarefa === tarefaBuscadaId)
+
+    const index = tarefas.indexOf(tarefaBuscada)
+
+    if (tarefaBuscada) {
+        tarefas.splice(index, 1)
+        return res.status(200).json(tarefaBuscada)
+    }
+    res.status(404).end()
+
+})
+
+app.put('/tarefas/:id', (req, res) => {
+
+    const tarefaBuscadaId = Number(req.params.id)
+
+    const tarefaBuscada = tarefas.find(tarefa => tarefa.idTarefa === tarefaBuscadaId)
+
+    if (tarefaBuscada) {
+        tarefaBuscada.nomeTarefa = req.body.nome
+        return res.status(200).json(tarefaBuscada)
+    }
+    res.status(404).end()
+
+})
 
 // ------------------------------------------------------------------------------
 
